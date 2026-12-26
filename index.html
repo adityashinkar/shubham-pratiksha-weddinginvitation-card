@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shubham & Pratiksha | Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fcf8f2;
+      --blush: #f6e7e4;
+      --maroon: #6e1c2b;
+      --gold: #c6a15b;
+      --gold-dark: #9f7c3c;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--ivory);
+      color: #3a2327;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+    }
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .hero-zoom {
+      animation: slowZoom 18s ease-in-out infinite;
+    }
+    .arch-frame {
+      border-radius: 9999px 9999px 18px 18px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 35px rgba(110, 28, 43, 0.14);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(198, 161, 91, 0.35);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    #cover {
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #cover.hidden-cover {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#fcf8f2] antialiased">
+
+  <!-- Background Wedding Audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="song.mpeg" type="audio/mpeg">
+  </audio>
+
+  <!-- Cover Screen -->
+  <div id="cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#6e1c2b] text-[#fcf8f2] px-6 text-center">
+    <div class="border border-[#c6a15b]/60 rounded-t-full rounded-b-2xl px-8 py-14 max-w-sm w-full bg-[#5a1522]/60 shadow-2xl">
+      <p class="text-xs uppercase tracking-[0.25em] text-[#e8d2a6] mb-3" data-i18n="cover_tag">Wedding Invitation</p>
+      <p class="serif text-5xl font-bold tracking-wide text-[#f6e7e4] mb-1">Shubham</p>
+      <p class="serif italic text-2xl text-[#c6a15b] my-1">&amp;</p>
+      <p class="serif text-5xl font-bold tracking-wide text-[#f6e7e4] mb-6">Pratiksha</p>
+      <div class="h-px w-24 bg-[#c6a15b]/60 mx-auto mb-5"></div>
+      <p class="text-sm text-[#f6e7e4]/90 mb-8" data-i18n="cover_date">29 January 2027 • Dhule</p>
+      <button onclick="openInvite()" class="w-full py-3.5 px-6 rounded-full bg-[#c6a15b] text-[#3a1219] font-semibold tracking-wide shadow-lg active:scale-95 transition">
+        <span data-i18n="open_btn">Open Invitation</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Container -->
+  <main class="max-w-md mx-auto min-h-screen bg-[#fcf8f2] shadow-2xl relative pb-24">
+
+    <!-- Language Toggle -->
+    <div class="sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-[#fcf8f2]/90 backdrop-blur-md border-b border-[#c6a15b]/25">
+      <span class="serif font-semibold text-lg text-[#6e1c2b]">S &amp; P</span>
+      <div class="flex rounded-full border border-[#c6a15b]/60 overflow-hidden text-xs font-medium">
+        <button id="btn-en" onclick="setLang('en')" class="px-3 py-1 bg-[#6e1c2b] text-white transition">EN</button>
+        <button id="btn-mr" onclick="setLang('mr')" class="px-3 py-1 bg-transparent text-[#6e1c2b] transition">मराठी</button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative px-5 pt-8 pb-10 text-center overflow-hidden">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#9f7c3c] font-semibold mb-2" data-i18n="ganesh">|| Shree Ganeshay Namah ||</p>
+      <p class="text-xs text-[#6e1c2b]/80 mb-5" data-i18n="hero_sub">Together with their families</p>
+
+      <!-- Gold Arch Frame with Background Photo -->
+      <div class="relative mx-auto w-72 h-96 arch-frame overflow-hidden bg-[#f6e7e4] flex items-center justify-center">
+        <img id="hero-bg-img" src="1000021450.jpeg" alt="Shubham & Pratiksha" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover blur-[2px] brightness-75 hero-zoom transition-opacity duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#3b0e16]/85 via-[#3b0e16]/35 to-[#3b0e16]/25"></div>
+        <div class="relative z-10 px-4 text-[#fcf8f2]">
+          <h1 class="serif text-5xl font-bold leading-tight drop-shadow-md">Shubham</h1>
+          <p class="serif italic text-3xl text-[#e8c682] my-1">&amp;</p>
+          <h1 class="serif text-5xl font-bold leading-tight drop-shadow-md">Pratiksha</h1>
+          <div class="h-px w-16 bg-[#c6a15b] mx-auto my-4"></div>
+          <p class="text-xs tracking-[0.18em] uppercase text-[#f6e7e4]" data-i18n="hero_date">29 January 2027</p>
+          <p class="text-xs text-[#e8d2a6] mt-1" data-i18n="pheras_time">Pheras at 12:17 PM</p>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="mt-8 grid grid-cols-4 gap-2 px-1">
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-days" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="days">Days</div>
+        </div>
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-hours" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="hours">Hours</div>
+        </div>
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-mins" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="mins">Mins</div>
+        </div>
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-secs" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="secs">Secs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple & Family -->
+    <section class="px-5 py-8 bg-[#f6e7e4]/55 border-y border-[#c6a15b]/25 text-center">
+      <h2 class="serif text-3xl font-bold text-[#6e1c2b] mb-5" data-i18n="couple_title">The Couple</h2>
+      <div class="space-y-4">
+        <div class="glass-card rounded-2xl p-4">
+          <p class="serif text-2xl font-bold text-[#6e1c2b]">Shubham</p>
+          <p class="text-xs text-[#6e1c2b]/80 mt-1" data-i18n="groom_parents">Son of Mr. Bhikan &amp; Mrs. Manisha Shinkar</p>
+        </div>
+        <div class="serif text-xl italic text-[#9f7c3c]">&amp;</div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="serif text-2xl font-bold text-[#6e1c2b]">Pratiksha</p>
+          <p class="text-xs text-[#6e1c2b]/80 mt-1" data-i18n="bride_parents">Daughter of Mr. Chhagan &amp; Mrs. Sunanda Yeole</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Functions / Schedule -->
+    <section class="px-5 py-10">
+      <div class="text-center mb-6">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#9f7c3c] font-semibold" data-i18n="events_sub">Celebrations</p>
+        <h2 class="serif text-3xl font-bold text-[#6e1c2b]" data-i18n="events_title">Wedding Functions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-[#c6a15b]">
+          <div class="flex items-start justify-between">
+            <h3 class="serif text-2xl font-bold text-[#6e1c2b]" data-i18n="ev1_name">Dev Dipawali</h3>
+            <span class="text-[10px] px-2.5 py-1 rounded-full bg-[#f6e7e4] text-[#6e1c2b] font-semibold" data-i18n="ev1_dress">Traditional</span>
+          </div>
+          <p class="text-xs text-[#3a2327]/85 mt-2">📅 <span
